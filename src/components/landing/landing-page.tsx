@@ -11,6 +11,7 @@
 
 "use client"
 
+import dynamic from "next/dynamic"
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { useQuery } from "@tanstack/react-query"
 import CountUp from "react-countup"
@@ -22,7 +23,7 @@ import Counter from "yet-another-react-lightbox/plugins/counter"
 import "yet-another-react-lightbox/styles.css"
 import "yet-another-react-lightbox/plugins/thumbnails.css"
 import "yet-another-react-lightbox/plugins/counter.css"
-import { Instagram, MapPin, Phone, Clock, CalendarCheck, ChevronRight, ChevronLeft, MessageSquareHeart, ArrowRight, MessageCircle, Navigation, Sparkles, Heart, Crown, Mail, Gift, Copy, Check, User, MessageSquare, Smartphone, Download, Wand2, ShieldCheck, HelpCircle } from "lucide-react"
+import { Instagram, MapPin, Phone, Clock, CalendarCheck, ChevronRight, ChevronLeft, MessageSquareHeart, ArrowRight, MessageCircle, Navigation, Sparkles, Heart, Crown, Mail, Gift, Copy, Check, User, MessageSquare, Smartphone, Download, Wand2, ShieldCheck, HelpCircle, Play, Rotate3d } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -33,6 +34,17 @@ import { WeatherWidget } from "@/components/weather-widget"
 import { LocationMap } from "@/components/public/location-map"
 import { Reveal } from "@/components/public/reveal"
 import { CompareSlider } from "@/components/public/compare-slider"
+import { site } from "@/config/site"
+
+// ─── Marka-Medien: 3D-Oje-Flakon (nur clientseitig — WebGL) ───
+const NailBottle3D = dynamic(() => import("@/components/NailBottle3D"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full w-full items-center justify-center">
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-primary/25 border-t-primary" />
+    </div>
+  ),
+})
 
 // ─── V5.8: Öncesi & Sonrası — dönüşüm karşılaştırmaları (görseller public/gallery) ───
 // V6: karşılaştırma kaydırıcısı CompareSlider bileşenine taşındı (hidrasyon güvenli)
@@ -136,6 +148,115 @@ function SectionHeader({
         </p>
       )}
     </div>
+  )
+}
+
+// ═══ Marka-Medya: Tanıtım Videosu — 3 format (Reels/Kare/Yatay), tek Player ═══════════════
+function PromoVideoSection() {
+  const { videos } = site
+  const [active, setActive] = useState(0)
+  const v = videos.items[active]
+  const aspect =
+    v.id === "9x16" ? "aspect-[9/16] max-w-[320px]" : v.id === "1x1" ? "aspect-square max-w-[460px]" : "aspect-video max-w-3xl"
+  return (
+    <section id="video" className="bg-lux-dark scroll-mt-24 border-t border-border/60 py-14 lg:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal>
+          <SectionHeader eyebrow={videos.eyebrow} title={videos.heading} description={videos.intro} />
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="flex flex-col items-center gap-5">
+            <div
+              key={v.id}
+              className={cn(
+                "glow-gold relative mx-auto w-full overflow-hidden rounded-2xl border border-primary/30 bg-black shadow-2xl",
+                aspect,
+              )}
+            >
+              <video
+                src={v.src}
+                poster={v.poster}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={`${videos.heading} — ${v.title}`}
+                className="h-full w-full object-contain"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="Video formatı seç">
+              {videos.items.map((item, i) => (
+                <button
+                  key={item.id}
+                  onClick={() => setActive(i)}
+                  role="tab"
+                  aria-selected={i === active}
+                  className={cn(
+                    "rounded-full border px-4 py-2 text-xs font-bold transition-all",
+                    i === active
+                      ? "border-primary bg-primary/15 text-primary"
+                      : "border-border/60 text-muted-foreground hover:border-primary/40 hover:text-foreground",
+                  )}
+                >
+                  <span className="block leading-tight">{item.title}</span>
+                  <span className="block text-[9px] font-medium opacity-70">{item.format}</span>
+                </button>
+              ))}
+            </div>
+            <p className="text-center text-[11px] text-muted-foreground">{v.usage}</p>
+            <a
+              href={v.src}
+              download={v.fileName}
+              className="inline-flex items-center gap-2 rounded-full border border-primary/40 px-5 py-2.5 text-xs font-bold text-brand-text transition-colors hover:bg-primary/10"
+            >
+              <Download className="h-3.5 w-3.5" />
+              {videos.downloadLabel} · {v.title}
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+// ═══ Marka-Medya: İmza Oje Şişemiz — interaktiver 3D-Flakon (drehbar/zoombar) ═══════════════
+function SignatureBottleSection({ onBook }: { onBook: () => void }) {
+  const { model } = site
+  return (
+    <section id="imza-sisesi" className="bg-lux-dark scroll-mt-24 border-t border-border/60 py-14 lg:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
+        <Reveal className="min-w-0">
+          <div className="glow-gold relative mx-auto aspect-square w-full max-w-md overflow-hidden rounded-3xl border border-primary/25 bg-gradient-to-b from-[#1a140a] to-[#0d0b08]">
+            <NailBottle3D className="absolute inset-0" />
+            <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/25 bg-background/60 px-3 py-1.5 backdrop-blur-sm">
+              <Rotate3d className="h-3 w-3 text-brand-text" />
+              <span className="text-[9px] font-bold uppercase tracking-[0.18em] text-brand-text">{model.hint}</span>
+            </div>
+          </div>
+        </Reveal>
+        <Reveal className="min-w-0" delay={0.12}>
+          <div>
+            <SectionHeader eyebrow={model.eyebrow} title={model.heading} align="left" description={model.intro} />
+            <div className="mb-7 space-y-3">
+              {model.details.map((d) => (
+                <div key={d} className="flex items-start gap-3 text-sm text-foreground/90">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/8">
+                    <Sparkles className="h-3 w-3 text-brand-text" strokeWidth={1.8} />
+                  </span>
+                  <span className="leading-relaxed">{d}</span>
+                </div>
+              ))}
+            </div>
+            <Button
+              onClick={onBook}
+              className="mk-gold-glow mk-btn-lift h-11 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground hover:bg-primary/90"
+            >
+              <CalendarCheck className="mr-2 h-4 w-4" />
+              Bu zarafeti deneyimle — Randevu Al
+            </Button>
+          </div>
+        </Reveal>
+      </div>
+    </section>
   )
 }
 
@@ -413,6 +534,9 @@ export function LandingPage({
           </div>
         </div>
       </section>
+
+      {/* ═══ Marka-Medya: Tanıtım Videosu (3 Format) ═══ */}
+      <PromoVideoSection />
 
       {/* ═══ İmza İşçiliği — Foto şeridi ═══ */}
       {galleryAll.length > 0 && (
@@ -860,6 +984,9 @@ export function LandingPage({
         </div>
       </section>
 
+      {/* ═══ Marka-Medya: İmza Oje Şişemiz (3D) ═══ */}
+      <SignatureBottleSection onBook={onBook} />
+
       {/* ═══ Hakkımızda ═══ */}
       <section id="hakkimizda" className="scroll-mt-24 border-t border-border/60 py-14 lg:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
@@ -1202,8 +1329,19 @@ export function LandingPage({
               <span className="mk-diamond scale-75 opacity-50" />
               <span>Gelibolu</span>
             </div>
-            <div className="text-[10px] text-muted-foreground/70">
-              Melek'çe Güzellik Suite <span className="font-semibold text-brand-text/80">V{BRANDING.version}</span> · {BRANDING.versionCodename}
+            <div className="flex items-center gap-3 text-[10px] text-muted-foreground/70">
+              <span>
+                Melek'çe Güzellik Suite <span className="font-semibold text-brand-text/80">V{BRANDING.version}</span> · {BRANDING.versionCodename}
+              </span>
+              <a
+                href="/melekce-guzellik-komplett-paket.zip"
+                download="melekce-guzellik-komplett-paket.zip"
+                title="Tüm verileri tek ZIP'te indir (kaynak kodu + videolar + görseller)"
+                className="mk-focus inline-flex items-center gap-1 rounded-full border border-border/50 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary/40 hover:text-brand-text"
+              >
+                <Download className="h-2.5 w-2.5" />
+                Tüm Veriler
+              </a>
             </div>
           </div>
         </div>

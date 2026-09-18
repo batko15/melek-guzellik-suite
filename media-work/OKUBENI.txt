@@ -1,0 +1,65 @@
+═══════════════════════════════════════════════════════════
+  MELEK'ÇE GÜZELLİK — SOSYAL MEDYA REKLAM PAKETİ
+═══════════════════════════════════════════════════════════
+
+Merhaba! 💅
+
+Reklam kampanyanız için hazırlanan tüm dosyalar bu pakette
+yer alıyor. Aşağıdaki rehber, her dosyanın nerede
+kullanılacağını gösterir.
+
+─────────────────────────────────────────────
+  1) REKLAM VİDEOLARI (klasör: videolar/)
+─────────────────────────────────────────────
+
+▶ melekce-tanitim-dikey.mp4  (1080×1920, dikey)
+   NEREDE: Instagram Reels, TikTok, Instagram/Facebook Stories
+   NOT: En önemli dosya — sosyal medya reklamı için bu formatsız olmaz.
+
+▶ melekce-tanitim-kare.mp4  (1080×1080, kare)
+   NEREDE: Instagram akışı (feed), Facebook gönderileri
+
+▶ melekce-tanitim-yatay.mp4  (1920×1080, yatay)
+   NEREDE: YouTube, web sitesi, mağaza ekranı/TV
+
+TÜM VİDEOLAR: 30 saniye · MP4 (H.264) · Türkçe seslendirme + müzik
+Süre, geçişler ve metinler üç formatta birebir aynıdır.
+
+REKLAM İPUÇLARI:
+• İlk 3 saniye en önemlidir — videonun başındaki marka kartı
+  dikkat çeker, başlığı kesmeyin.
+• Reels/TikTok'ta "Hemen Randevu Alın" yönlendirmesi video
+  sonunda görünür; açıklamaya randevu linkini de ekleyin.
+
+─────────────────────────────────────────────
+  2) GÖRSELLER (klasör: gorseller/)
+─────────────────────────────────────────────
+
+▶ melekce-logo-kanat.jpg    → Profil fotoğrafı (yuvarlak kırpım için ideal)
+▶ melekce-logo.jpg          → Kare logo (gönderi köşesi, etiket)
+▶ melekce-kampanya-gorseli.jpg → Altın ojeli el — kapak fotoğrafı / gönderi
+▶ melekce-arkaplan-ipek.jpg → Siyah ipek & altın ışıklar (hikaye arka planı)
+▶ melekce-arkaplan-mermer.png → Altın damarlı mermer (hikaye arka planı)
+▶ melekce-kapak-karti.png   → Video intro kartı (Reels kapak görseli)
+▶ melekce-kapanis-karti.png → Video kapanış kartı — adres + telefon + Instagram
+
+─────────────────────────────────────────────
+  3) YÜKLEME ÖNERİLERİ
+─────────────────────────────────────────────
+
+• En iyi sonuç için videoları doğrudan telefonunuzdan yükleyin
+  (WhatsApp üzerinden değil — kalite düşer).
+• Reels için: paylaşırken "Kapak seç" → melekce-kapak-karti.png kullanın.
+• Instagram bio'ye:  melek-guzellik-suite.vercel.app  bağlantısını ekleyin.
+• Etiket (hashtag) önerileri: #nailart #tırnak #gelibolu #çanakkale #melekce
+
+─────────────────────────────────────────────
+  İLETİŞİM
+─────────────────────────────────────────────
+Stüdyo: Hoca Hamza Mah. 1023. Sk Nr. 2, Villa Tunçaydın
+        17500 Gelibolu / Çanakkale
+Tel:    +90 536 572 66 10
+İnstagram: @melekce_guzellik17
+Randevu:   melek-guzellik-suite.vercel.app
+
+Her kadın bir melek gibi güzeldir. ✨

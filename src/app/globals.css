@@ -557,3 +557,39 @@ html {
     transition: none !important;
   }
 }
+
+/* ═══════════ Melek'çe Güzellik — Brand Media Styles (Cinzel/Playfair/Gold) ═══════════ */
+@font-face {
+  font-family: 'Cinzel';
+  src: url('/fonts/Cinzel.ttf') format('truetype');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Playfair Lux';
+  src: url('/fonts/Playfair.ttf') format('truetype');
+  font-weight: 400 700;
+  font-display: swap;
+}
+.font-lux {
+  font-family: 'Cinzel', 'Georgia', serif;
+}
+.font-lux-serif {
+  font-family: 'Playfair Lux', 'Georgia', serif;
+}
+.text-gold-gradient {
+  background: linear-gradient(135deg, #f5e7b8 0%, #e8c96a 30%, #d4af37 55%, #b8912c 75%, #e8c96a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.bg-lux-dark {
+  background: radial-gradient(1200px 800px at 50% -10%, #241c0e 0%, #14100a 45%, #0d0b08 100%);
+}
+.glow-gold {
+  box-shadow: 0 0 60px -12px rgba(212, 175, 55, 0.45);
+}
+.lux-scroll::-webkit-scrollbar { width: 8px; }
+.lux-scroll::-webkit-scrollbar-track { background: #14100a; }
+.lux-scroll::-webkit-scrollbar-thumb { background: #4a3d1c; border-radius: 8px; }
+.lux-scroll::-webkit-scrollbar-thumb:hover { background: #d4af37; }
