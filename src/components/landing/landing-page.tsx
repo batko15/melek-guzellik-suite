@@ -23,7 +23,7 @@ import Counter from "yet-another-react-lightbox/plugins/counter"
 import "yet-another-react-lightbox/styles.css"
 import "yet-another-react-lightbox/plugins/thumbnails.css"
 import "yet-another-react-lightbox/plugins/counter.css"
-import { Instagram, MapPin, Phone, Clock, CalendarCheck, ChevronRight, ChevronLeft, MessageSquareHeart, ArrowRight, MessageCircle, Navigation, Sparkles, Heart, Crown, Mail, Gift, Copy, Check, User, MessageSquare, Smartphone, Download, Wand2, ShieldCheck, HelpCircle, Play, Rotate3d } from "lucide-react"
+import { Instagram, MapPin, Phone, Clock, CalendarCheck, ChevronRight, ChevronLeft, MessageSquareHeart, ArrowRight, MessageCircle, Navigation, Sparkles, Heart, Crown, Mail, Gift, Copy, Check, User, MessageSquare, Smartphone, Download, Wand2, ShieldCheck, HelpCircle, Play, Rotate3d, PackageOpen } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -1182,6 +1182,42 @@ export function LandingPage({
             </Reveal>
           </div>
         </div>
+      </section>
+
+      {/* ═══ V6.1: Tüm Veriler — her şey tek dosyada ═══ */}
+      <section aria-label="Tüm verileri tek dosyada indir" className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+        <Reveal>
+          <div className="bg-lux-dark relative overflow-hidden rounded-3xl border border-primary/25 px-6 py-10 text-center sm:px-10">
+            <div className="mk-gold-line absolute inset-x-0 top-0" />
+            <div className="mx-auto flex max-w-xl flex-col items-center gap-3">
+              <div className="mk-logo-frame mk-gold-glow-soft rounded-2xl p-3.5">
+                <PackageOpen className="h-7 w-7 text-[#D4AF37]" aria-hidden="true" />
+              </div>
+              <h2 className="font-lux text-xl font-bold tracking-wide text-brand-text sm:text-2xl">
+                Her Şey <span className="text-gold-gradient">Tek Dosyada</span>
+              </h2>
+              <p className="text-sm leading-relaxed text-brand-text/70">
+                Web sitesi, randevu sistemi, tüm videolar, fotoğraflar, veritabanı ve kurulum
+                rehberi — tek bir ZIP paketinde hazır.
+              </p>
+              <a
+                href="/melekce-guzellik-komplett-paket.zip"
+                download="melekce-guzellik-komplett-paket.zip"
+                title="Tüm verileri tek ZIP dosyası olarak indir"
+                className="mk-focus mt-2 inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#E8C96A] px-7 py-3.5 text-sm font-bold text-[#0D0B08] shadow-lg shadow-[#D4AF37]/25 transition-transform hover:scale-[1.03] active:scale-100"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Tüm Verileri İndir
+                <span className="rounded-full bg-[#0D0B08]/15 px-2.5 py-0.5 text-[10px] font-semibold">
+                  ZIP · ~165 MB
+                </span>
+              </a>
+              <p className="text-[11px] text-brand-text/50">
+                Kaynak kodu + medya + veritabanı + OKUBENİ rehberi
+              </p>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* ═══ Alt bilgi — V6: profesyonel 3 kolonlu marka kapanışı ═══ */}

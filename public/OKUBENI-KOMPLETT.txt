@@ -1,0 +1,112 @@
+══════════════════════════════════════════════════════════════════
+  MELEK'ÇE GÜZELLİK — KOMPLET PAKET (V6.1 «KOMPLET EDITION»)
+  Her şey tek dosyada: web sitesi + randevu programı + tüm medya
+══════════════════════════════════════════════════════════════════
+
+GitHub : https://github.com/batko15/melek-guzellik-suite
+Salon  : Melek'çe Güzellik — Gelibolu / Çanakkale
+İletişim: +90 536 572 66 10 · @melekce_guzellik17
+
+──────────────────────────────────────────────────────────────────
+ 1) BU PAKETTE NE VAR?
+──────────────────────────────────────────────────────────────────
+✓ src/            → Tam web sitesi + randevu programı (Next.js 15)
+                    • Landing: videolar, 3D oje şişesi, hizmetler,
+                      galeri, yorumlar, SSS, konum haritası
+                    • /randevu: müşteri randevu sistemi
+                    • /ekip: ekip portalı (takvim, müşteriler,
+                      envanter, hediye kartı, yorumlar, ayarlar)
+                    • Nail Studio konfigüratörü + Nail Art galeri
+✓ prisma/         → Veritabanı şeması (SQLite + PostgreSQL/Vercel)
+✓ db/custom.db    → Hazır, dolu veritabanı (hizmetler + galeri)
+✓ public/         → Tüm medya: 3 reklam videosu (dikey/kare/yatay),
+                    21 gerçek salon fotoğrafı, logo, fontlar,
+                    medya-paketi.zip, PWA ikonları
+✓ scripts/        → Kurulum yardımcıları (seed-sqlite.ts vb.)
+✓ docs/           → Teknik dokümanlar
+✓ APP-ANLEITUNG.md → Detaylı kurulum kılavuzu (Almanca)
+✓ OKUBENI-KOMPLETT.txt → Bu dosya
+✓ Tüm yapılandırma: package.json, next.config.ts, vercel.json,
+  Dockerfile, docker-compose.yml, .env.example
+
+──────────────────────────────────────────────────────────────────
+ 2) HIZLI BAŞLANGIÇ (3 ADIM)
+──────────────────────────────────────────────────────────────────
+Ön koşul: Bun kurulu olmalı → https://bun.sh  (veya Node 20+ + npm)
+
+ADIM 1 — Paketi aç ve bağımlılıkları kur:
+    unzip melekce-guzellik-komplett-paket.zip
+    cd melekce-guzellik-komplett
+    bun install
+
+ADIM 2 — Veritabanını hazırla:
+    # .env dosyası oluştur (ŞABLON: .env.example)
+    echo 'DATABASE_URL="file:./db/custom.db"' > .env
+    bun run db:push        # tabloları oluştur
+    bun run db:seed        # hizmetler + galeri + ekip (dolu db pakette hazır: db/custom.db)
+
+ADIM 3 — Başlat:
+    bun run dev            # → http://localhost:3000
+
+──────────────────────────────────────────────────────────────────
+ 3) GİRİŞLER (STAFF PORTAL)
+──────────────────────────────────────────────────────────────────
+Ekip portalı  : /ekip
+Kullanıcılar  : «melek» (İşletme Sahibi) ve «admin» (Yönetici)
+Şifreler      : Sadece işletme sahibi bilir.
+                Değiştirmek için:
+                • Kolay yol: STAFF_USERS_JSON ortam değişkeni
+                  (örnek .env.example içinde)
+                • Kalıcı: src/lib/auth.ts → DEFAULT_ACCOUNTS
+Randevular    : /randevu (müşteriler için, girişsiz)
+
+──────────────────────────────────────────────────────────────────
+ 4) GITHUB & VERCEL
+──────────────────────────────────────────────────────────────────
+GitHub'a yükleme:
+    git init && git add -A && git commit -m "Melek'çe Güzellik"
+    git remote add origin https://github.com/batko15/melek-guzellik-suite.git
+    git push -u origin main
+
+Vercel'e yükleme (vercel.json hazır):
+    1. vercel.com → New Project → GitHub reposunu seç
+    2. Environment Variables:
+       • DATABASE_URL  → Postgres bağlantısı (Supabase/Neon önerilir)
+       • NEXT_PUBLIC_SALON_PHONE ve diğerleri → .env.example
+    3. Deploy → vercel.json sayesinde otomatik kurulum yapılır
+       (db-bootstrap.ts ilk istekte tabloları otomatik oluşturur)
+
+Not: yerel SQLite dosyası (db/) .gitignore'dadır — GitHub'a
+yüklenmez, ama bu paketin içindedir.
+
+──────────────────────────────────────────────────────────────────
+ 5) MEDYA DOSYALARI (HIZLI ERİŞİM)
+──────────────────────────────────────────────────────────────────
+public/melek-werbung.mp4        → Dikey video (9:16, Reels/Story)
+public/melek-werbung-1x1.mp4    → Kare video (1:1, Instagram Feed)
+public/melek-werbung-16x9.mp4   → Yatay video (16:9, YouTube)
+public/medya-paketi.zip         → Sosyal medya medya kiti
+public/gallery/real/            → 21 gerçek salon fotoğrafı
+public/brand/                   → Logo ve marka görselleri
+public/fonts/                   → Cinzel + Playfair marka fontları
+
+──────────────────────────────────────────────────────────────────
+ 6) SIK SORULAR
+──────────────────────────────────────────────────────────────────
+S: Site neden açılmıyor?
+C: .env dosyası yok → ADIM 2'yi uygula.
+
+S: Hizmetler/galeri boş görünüyor?
+C: «bun run db:seed» çalıştır (veya db/custom.db dosyasını kullan).
+
+S: Videolar çok büyük, nasıl küçültürüm?
+C: ffmpeg:  ffmpeg -i melek-werbung.mp4 -crf 28 cikti.mp4
+
+S: Ekip şifresini unuttum?
+C: STAFF_USERS_JSON ile yeni şifre belirle veya auth.ts güncelle.
+
+S: Şifreler güvende mi?
+C: Evet — scrypt + HMAC, düz metin saklanmaz.
+
+Sorularınız için: GitHub Issues → batko15/melek-guzellik-suite
+══════════════════════════════════════════════════════════════════
